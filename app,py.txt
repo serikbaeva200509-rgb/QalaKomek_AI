@@ -1,0 +1,67 @@
+
+import streamlit as st
+from model import analyze_problem
+
+st.set_page_config(
+    page_title="QalaKomek AI",
+    page_icon="🏙️",
+    layout="wide"
+)
+
+st.markdown("""
+<style>
+.stApp {
+    background-color: #f2f6fa;
+}
+.main-title {
+    color: #17365D;
+    font-size: 38px;
+    font-weight: bold;
+}
+.subtitle {
+    color: #60758a;
+    font-size: 17px;
+}
+</style>
+""", unsafe_allow_html=True)
+
+st.markdown(
+    '<div class="main-title">🏙️ QalaKomek AI</div>',
+    unsafe_allow_html=True
+)
+st.markdown(
+    '<div class="subtitle">Қызылорда қаласының ақылды көмекшісі</div>',
+    unsafe_allow_html=True
+)
+
+st.divider()
+
+st.header("Тұрғындардың өтініштерін қабылдау")
+st.write(
+    "Қаладағы мәселені төмендегі өріске жазып, "
+    "жасанды интеллект арқылы талдаңыз."
+)
+
+problem = st.text_area(
+    "Өтініш мәтіні:",
+    placeholder="Мысалы: Біздің көшеде шамдар жанбайды...",
+    height=130
+)
+
+if st.button("🤖 ЖИ арқылы талдау", use_container_width=True):
+    if len(problem.strip()) < 5:
+        st.warning("Өтінішті толық енгізіңіз.")
+    else:
+        result = analyze_problem(problem)
+
+        st.success("Өтініш сәтті талданды!")
+
+        st.subheader("Талдау нәтижесі")
+        st.write("📌 Санаты:", result["category"])
+        st.write("📊 Модель сенімділігі:", 
+                 str(result["confidence"]) + "%")
+        st.info("💡 Ұсыныс: " + result["recommendation"])
+
+st.divider()
+st.caption("QalaKomek AI | Smart City Kyzylorda")
+
